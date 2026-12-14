@@ -38,7 +38,7 @@ export function createHttpHandler({ accessToken, env = process.env, fetchImpl, w
   return async function handle(req, res) {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname === '/health') return send(res, 200, { ok: true });
-    const m = url.pathname.match(/^\/mcp\/([^/]+)\/?$/);
+    const m = url.pathname.match(/^\/mcp\/(.+?)\/?$/);
     if (!m || !sameSecret(decodeURIComponent(m[1]), accessToken)) return send(res, 404, { error: 'Not found' });
     if (req.method !== 'POST') return send(res, 405, { jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed.' }, id: null });
 

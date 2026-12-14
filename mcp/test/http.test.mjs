@@ -5,7 +5,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { createHttpHandler } from '../http.mjs';
 
-const TOKEN = 'a'.repeat(32);
+const TOKEN = 'ab/c+d='.repeat(5);
 
 async function start(fetchImpl) {
   const srv = http.createServer(createHttpHandler({ accessToken: TOKEN, env: { HF_API_KEY: 'server:key' }, fetchImpl }));
