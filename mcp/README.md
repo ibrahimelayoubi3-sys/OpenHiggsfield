@@ -15,7 +15,29 @@ Not affiliated with Higgsfield.ai. Generations spend credits on **your** Higgsfi
 | `cancel_generation` | Cancel a queued or running run. |
 | `upload_file` | Upload a local image/video/audio file and get a `public_url` to use as a reference. |
 
-## Setup
+## Use it as a Claude connector (remote URL)
+
+A connector is a hosted MCP server that Claude reaches by URL.
+
+1. **Host it** anywhere that runs Docker or Node 20+ (Render, Railway, Fly.io, a VPS…) with:
+   - `HF_API_KEY`: your Higgsfield key (`id:secret`).
+   - `MCP_ACCESS_TOKEN`: a long random secret. Generate one with
+     `node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"`.
+   - Start command: `node http.mjs` (or build the included `Dockerfile` from this `mcp/` folder).
+2. Your connector URL is `https://<your-host>/mcp/<MCP_ACCESS_TOKEN>`.
+3. In Claude: **Settings → Connectors → Add custom connector**, name it *OpenHiggsfield*, paste the URL and add it.
+
+Anyone with the URL can spend credits on your key, so keep it private and rotate `MCP_ACCESS_TOKEN` if it leaks. A client that can set headers may send its own key as `Authorization: Key id:secret` instead.
+Remote tool calls wait at most `MCP_WAIT_SECONDS` (default 100) for a result; longer runs return a `request_id` that the agent finishes with `wait_for_result`.
+
+Quick local try:
+
+```sh
+npm install
+HF_API_KEY=id:secret MCP_ACCESS_TOKEN=$(node -e "console.log(require('crypto').randomBytes(24).toString('hex'))") npm run start:http
+```
+
+## Local setup (stdio)
 
 Requires Node.js 20+. Create a key at <https://open.higgsfield.ai/api-keys>; it is the same `id:secret` key the website asks for.
 

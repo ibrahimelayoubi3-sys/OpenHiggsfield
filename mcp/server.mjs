@@ -9,7 +9,10 @@ import { z } from 'zod';
 import { MODELS, findModel, resolvePath } from './catalog.mjs';
 import { createClient, mediaUrls, readApiKey, TERMINAL } from './client.mjs';
 
-export function buildServer({ client = createClient({ apiKey: readApiKey(), baseUrl: process.env.HF_API_BASE_URL || undefined }) } = {}) {
+export function buildServer({
+  client = createClient({ apiKey: readApiKey(), baseUrl: process.env.HF_API_BASE_URL || undefined }),
+  defaultWaitSeconds = 600,
+} = {}) {
   const server = new McpServer({ name: 'openhiggsfield', version: '0.1.0' });
 
   const ok = (data) => ({ content: [{ type: 'text', text: JSON.stringify(data, null, 2) }], structuredContent: data });
@@ -57,7 +60,7 @@ export function buildServer({ client = createClient({ apiKey: readApiKey(), base
       generate_audio: z.boolean().optional(),
       extra: z.record(z.string(), z.unknown()).optional().describe('Additional or overriding request body fields.'),
       wait: z.boolean().default(true),
-      timeout_seconds: z.number().int().min(5).max(1800).default(600),
+      timeout_seconds: z.number().int().min(5).max(1800).default(defaultWaitSeconds),
     },
   }, guard(async (args) => {
     const model = args.model ? findModel(args.model) : null;
@@ -88,7 +91,7 @@ export function buildServer({ client = createClient({ apiKey: readApiKey(), base
   server.registerTool('wait_for_result', {
     title: 'Wait for generation',
     description: 'Poll a generation until it finishes or the timeout passes, then return its status and media URLs.',
-    inputSchema: { request_id: z.string(), timeout_seconds: z.number().int().min(5).max(1800).default(600) },
+    inputSchema: { request_id: z.string(), timeout_seconds: z.number().int().min(5).max(1800).default(defaultWaitSeconds) },
     annotations: { readOnlyHint: true },
   }, guard(async ({ request_id, timeout_seconds }) => summarize(await client.waitFor(request_id, { timeoutMs: timeout_seconds * 1000 }))));
 
