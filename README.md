@@ -59,6 +59,10 @@ node scripts/test-story-films.mjs --fal --recommended
 
 Provider tests use mocked requests and do not purchase generations. The current app lives in apps/story-studio; the server and provider adapters live in deploy. The earlier editor UI and obsolete demo assets were removed in this release; Git history preserves previous versions.
 
+## MCP server for agents
+
+`mcp/` contains an MCP server that lets AI agents generate images and videos with your Higgsfield API key, using the same models as www.openhiggsfield.ai. See [mcp/README.md](mcp/README.md).
+
 ## Privacy and deployment
 
 Drafts, uploads and renders are private workspace data. Authorized generation sends required inputs to the chosen provider. Stored keys are encrypted at rest, not end-to-end encrypted. Removing a draft does not remove completed films. Configure your own privacy terms, contact endpoint, backups and retention policy before operating a public service; the bundled legal text describes the hosted project and must be adapted for your deployment.

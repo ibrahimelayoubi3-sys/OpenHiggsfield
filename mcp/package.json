@@ -1,0 +1,27 @@
+{
+  "name": "openhiggsfield-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that exposes the OpenHiggsfield image/video studio (Higgsfield API) to AI agents.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "openhiggsfield-mcp": "./server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "catalog.mjs",
+    "client.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.5.4"
+  }
+}
